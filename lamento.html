@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lamentações 4 & 5 — Estudo Interativo e Devocional</title>
+<style>
+  /* ---------- Reset & Base ---------- */
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Georgia", serif;
+    background: linear-gradient(135deg,#0f1a33 0%, #12223f 50%, #081827 100%);
+    color:#fff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+    overflow-y:auto;
+  }
+  .container{max-width:1200px;margin:0 auto;padding:28px;}
+  h1,h2,h3,h4{font-weight:600}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:78vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background: radial-gradient(circle at 20% 20%, rgba(255,215,0,0.06), transparent 8%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02), transparent 6%);
+    border-radius:16px;padding:36px;margin-bottom:28px;
+    box-shadow: inset 0 0 40px rgba(0,0,0,0.25);
+  }
+  .hero h1{
+    font-size:3.6rem;
+    background: linear-gradient(90deg,#ffd700,#ffec6b);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+    animation:glow 3s ease-in-out infinite alternate;
+    margin-bottom:12px;
+  }
+  .hero p.sub{color:#d6d6d6;font-size:1.2rem;margin-bottom:18px;opacity:0.95}
+  @keyframes glow{
+    from{text-shadow:0 0 14px rgba(255,215,0,0.15)}
+    to{text-shadow:0 0 28px rgba(255,215,0,0.3)}
+  }
+  .hero .cta-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+  .btn{
+    background:linear-gradient(45deg,#ffd700,#ffed4e);color:#111;padding:10px 18px;border-radius:999px;border:none;cursor:pointer;font-weight:700;
+    box-shadow:0 8px 18px rgba(0,0,0,0.25);
+  }
+  .btn-ghost{
+    background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;
+  }
+
+  /* ---------- Layout / Cards ---------- */
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border-radius:14px;padding:22px;margin-bottom:22px;border:1px solid rgba(255,255,255,0.06);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  }
+  .row{display:flex;gap:20px;align-items:flex-start}
+  .col{flex:1}
+
+  /* ---------- Chapter header ---------- */
+  .chapter-header{
+    display:flex;align-items:center;gap:16px;margin-bottom:14px;
+  }
+  .chap-num{
+    width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(45deg,#ffd700,#ffed4e);color:#0e1720;font-weight:800;font-size:1.3rem;
+    box-shadow:0 8px 20px rgba(255,215,0,0.06);
+  }
+  .chapter-title{font-size:1.8rem;color:#ffd964}
+
+  /* ---------- Interactive reveal blocks (accordion-like) ---------- */
+  .reveal-button{background:linear-gradient(45deg,#ffd700,#ffed4e);color:#0b0b0b;padding:10px 14px;border-radius:999px;border:none;cursor:pointer;font-weight:700;margin-top:12px}
+  .panel{overflow:hidden;max-height:0;transition:max-height .48s cubic-bezier(.2,.9,.2,1);padding:0 0}
+  .panel.open{padding:16px 0;max-height:1600px} /* large enough for content */
+
+  /* ---------- Two-mode toggle (Study / Devotional) ---------- */
+  .mode-toggle{display:flex;gap:8px;margin-bottom:14px}
+  .mode-toggle .m-btn{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.04);cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+  .mode-toggle .m-btn.active{background:linear-gradient(45deg,#ffd700,#ffed4e);color:#0b0b0b;font-weight:800;border:none}
+
+  /* ---------- Tooltip ---------- */
+  .tooltip{position:relative;color:#ffd964;border-bottom:1px dotted rgba(255,217,100,0.6);cursor:help}
+  .tooltip .tiptext{
+    position:absolute;bottom:120%;left:50%;transform:translateX(-50%);
+    background:rgba(10,10,10,0.9);color:#fff;padding:8px 10px;border-radius:8px;white-space:nowrap;font-size:.9rem;
+    opacity:0;pointer-events:none;transition:all .18s ease;box-shadow:0 6px 18px rgba(0,0,0,0.6)
+  }
+  .tooltip:hover .tiptext{opacity:1;transform:translateX(-50%) translateY(-6px)}
+
+  /* ---------- Mini-cards & highlights ---------- */
+  .mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+  .mini{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;border-left:4px solid #ffd964}
+  .verse{background:linear-gradient(90deg, rgba(255,215,0,0.06), rgba(255,215,0,0.02));padding:12px;border-radius:10px;margin-top:12px;font-style:italic;border-left:4px solid #ffd700}
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative;padding:24px 0}
+  .timeline-line{position:absolute;left:50%;top:12px;bottom:12px;width:2px;background:linear-gradient(#ffd964,#ffed4e);transform:translateX(-50%);opacity:.95}
+  .timeline-item{position:relative;display:flex;gap:12px;align-items:flex-start;margin:26px 0;cursor:pointer}
+  .timeline-item .dot{width:18px;height:18px;border-radius:50%;background:#ffd964;position:absolute;left:50%;transform:translateX(-50%);box-shadow:0 8px 16px rgba(0,0,0,0.4)}
+  .timeline-item .content{flex:1;background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;margin-left:36px;margin-right:36px;max-height:68px;overflow:hidden;transition:max-height .35s ease}
+  .timeline-item.expanded .content{max-height:400px}
+  @media(max-width:820px){.timeline-line{display:none}.timeline-item{flex-direction:column}.timeline-item .content{margin:8px 0 0 0}}
+
+  /* ---------- Comparison toggle ---------- */
+  .compare{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .compare .chip{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,0.03);cursor:pointer;border:1px solid rgba(255,255,255,0.03)}
+  .compare .chip.active{background:linear-gradient(#ffd700,#ffed4e);color:#0b0b0b;font-weight:800}
+
+  /* ---------- Quiz (global & micro) ---------- */
+  .quiz-area{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;margin-top:12px}
+  .quiz-area .q{font-weight:700;margin-bottom:10px}
+  .quiz-area button.opt{display:block;width:100%;text-align:left;padding:10px;border-radius:10px;border:none;margin:8px 0;background:rgba(255,255,255,0.02);cursor:pointer}
+  .quiz-footer{text-align:center;margin-top:12px;color:#ffd964;font-weight:700}
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:28px;text-align:center;color:#cfcfcf;padding-bottom:28px}
+  small{opacity:.8}
+
+  /* ---------- Responsiveness ---------- */
+  @media(max-width:980px){.row{flex-direction:column}.hero h1{font-size:2.4rem;padding:0 8px}}
+</style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <section class="hero card" aria-labelledby="main-title">
+      <h1 id="main-title">Lamentações 4 &amp; 5</h1>
+      <p class="sub">Estudo interativo e devocional — Contexto histórico, análise literária e aplicação prática.</p>
+      <div class="cta-row">
+        <button class="btn" onclick="document.getElementById('chap4').scrollIntoView({behavior:'smooth'})">Ir para Capítulo 4</button>
+        <button class="btn" onclick="document.getElementById('chap5').scrollIntoView({behavior:'smooth'})">Ir para Capítulo 5</button>
+        <button class="btn-ghost" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">Ver Cronologia</button>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="card" id="intro">
+      <div class="chapter-header">
+        <div class="chap-num">📚</div>
+        <div>
+          <h2 class="chapter-title">Introdução — Oração e Lamento</h2>
+          <p style="color:#d6d6d6;margin-top:6px">Lamentações é um poema de luto: descreve a devastação de Jerusalém, mas também revela uma profunda busca por restauração. Use os modos abaixo para alternar entre explicação acadêmica e aplicação devocional.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:10px" class="mode-toggle" aria-hidden="false">
+        <div class="m-btn active" data-mode="both" onclick="setGlobalMode('both')">🔎 Ambos (Estudo + Devocional)</div>
+        <div class="m-btn" data-mode="study" onclick="setGlobalMode('study')">📖 Estudo</div>
+        <div class="m-btn" data-mode="devotional" onclick="setGlobalMode('devotional')">🙏 Devocional</div>
+      </div>
+
+      <div style="margin-top:12px;color:#e6e6e6">
+        <strong>Como usar:</strong> clique em “Saiba mais” nas seções para abrir camadas: contexto histórico, análise literária, significados teológicos e perguntas devocionais para meditação.
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="card" id="chap4" aria-labelledby="chap4-title">
+      <div class="chapter-header">
+        <div class="chap-num">4</div>
+        <div>
+          <h2 id="chap4-title" class="chapter-title">Lamentações 4 — "O Ouro que se Escureceu"</h2>
+          <p style="color:#d6d6d6;margin-top:6px">Descrição poética da queda: imagens fortes de fome, desolação e a perda da glória religiosa e social.</p>
+        </div>
+      </div>
+
+      <!-- Quick verse & highlight -->
+      <div class="verse">“Como se escureceu o ouro! Como se mudou o ouro fino!” — Lm 4:1</div>
+
+      <!-- Mode-based content: Study / Devotional (dynamic sections) -->
+      <div style="margin-top:14px" class="row">
+        <div class="col">
+          <!-- Study: Contexto Histórico -->
+          <div class="mini-grid">
+            <div class="mini">
+              <h4 style="margin-bottom:8px">📜 Contexto Histórico</h4>
+              <p style="color:#e6e6e6;font-size:.98rem">Jerusalém foi sitiada por Nabucodonosor, rei da Babilônia. Em 586 a.C. o cerco culminou na destruição do templo e deportação — cenário que dá origem ao lamento.</p>
+              <button class="reveal-button" onclick="togglePanel('chap4-hist')">🔽 Mais contexto</button>
+              <div id="chap4-hist" class="panel">
+                <p style="margin-top:8px;color:#ddd">A cidade sofria com fome extrema; relatos antigos (e o próprio poema) indicam colapso social: pais incapazes de alimentar filhos, líderes humilhados, e o templo profanado. Para o leitor original, isso era a confirmação do juízo divino sobre pecados persistentes.</p>
+                <ul style="margin-top:8px;color:#e6e6e6">
+                  <li><strong>Data chave:</strong> 586 a.C.</li>
+                  <li><strong>Invasor:</strong> Império Babilônico (Nabucodonosor II)</li>
+                  <li><strong>Consequência:</strong> Exílio massivo e destruição do culto central</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h4 style="margin-bottom:8px">✍ Análise Literária</h4>
+              <p style="color:#e6e6e6;font-size:.98rem">Lamento 4 usa imagens vívidas e (no texto hebraico) recursos estilísticos como o acróstico. A linguagem é intencionalmente gráfica para transmitir desespero.</p>
+              <button class="reveal-button" onclick="togglePanel('chap4-lit')">🔽 Ver recursos literários</button>
+              <div id="chap4-lit" class="panel">
+                <p style="margin-top:8px;color:#ddd">Observações: vocabulário de “ouro escurecido”, “príncipes tornaram-se como a fuligem” e metáforas de maternidade ferida (mães sem comida) criam contraste entre o que era esplendor e a ruína completa.</p>
+                <p style="margin-top:6px;color:#e6e6e6"><strong>Nota:</strong> o uso de imagens corporais e de fome tem a função retórica de provocar compaixão e horror no leitor.</p>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h4 style="margin-bottom:8px">✝ Temas Teológicos</h4>
+              <p style="color:#e6e6e6;font-size:.98rem">Juízo, santidade de Deus, responsabilidade comunitária e o colapso do culto genuíno.</p>
+              <button class="reveal-button" onclick="togglePanel('chap4-theo')">🔽 Explorar temas</button>
+              <div id="chap4-theo" class="panel">
+                <p style="margin-top:8px;color:#ddd">A narrativa liga sofrimento à ruptura da aliança: líderes injustos e profetas falsos contribuíram para o pecado coletivo. Contudo, o texto também convoca a reflexão sobre a justiça e misericórdia divinas.</p>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h4 style="margin-bottom:8px">💬 Glossário rápido</h4>
+              <p style="color:#e6e6e6">Passe o mouse:</p>
+              <p style="margin-top:8px"><span class="tooltip">Sião <span class="tiptext">Nome poético para Jerusalém; símbolo da presença de Deus.</span></span> · <span class="tooltip">Exílio <span class="tiptext">Deslocamento forçado dos israelitas à Babilônia.</span></span> · <span class="tooltip">Sacerdotes <span class="tiptext">Responsáveis pelo culto no templo; citados como culpados por corrupção.</span></span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT column: Devotional / Application -->
+        <div class="col">
+          <h4 style="color:#ffd964;margin-bottom:8px">🙏 Modo Devocional — Aplicações</h4>
+          <p style="color:#e6e6e6">Este capítulo nos desafia a avaliar: onde há orgulho espiritual que, se não corrigido, conduz ao colapso comunitário?</p>
+          <div style="margin-top:8px">
+            <button class="reveal-button" onclick="togglePanel('chap4-app')">🔽 Aplicações práticas & Perguntas</button>
+            <div id="chap4-app" class="panel">
+              <ol style="margin-top:8px;color:#e9e9e9">
+                <li><strong>Auto-exame:</strong> Há áreas onde nossa “glória” é apenas aparência?</li>
+                <li><strong>Cuidado comunitário:</strong> O que fazemos pelos vulneráveis em crise?</li>
+                <li><strong>Arrependimento ativo:</strong> Oração + mudança de prática (jejum, restituição, reconciliação).</li>
+              </ol>
+              <p style="margin-top:10px;color:#d9d9d9"><strong>Pergunta para meditação:</strong> "Quais instituições ou hábitos precisamos reparar para que não repitamos os erros descritos no capítulo?"</p>
+
+              <!-- micro-quiz do capítulo 4 -->
+              <div class="quiz-area" style="margin-top:12px">
+                <div class="q">Micro-Quiz: Lm 4 — O que significa "ouro escurecido"?</div>
+                <button class="opt" onclick="alert('Resposta: Simboliza a perda de valor espiritual e material — não apenas metais físicos.')">A) O ouro derreteu</button>
+                <button class="opt" onclick="alert('Resposta: Simboliza a perda de valor espiritual e material — não apenas metais físicos.')">B) O ouro ficou coberto de poeira</button>
+                <button class="opt" onclick="alert('Resposta: Simboliza a perda de valor espiritual e material — não apenas metais físicos.')">C) O ouro foi transportado</button>
+                <div class="quiz-footer">Dica: Pense em simbolismo literário.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Expand full reading / guided steps -->
+      <div style="margin-top:16px">
+        <button class="reveal-button" onclick="togglePanel('chap4-steps')">▶ Guia passo-a-passo (ler e meditar)</button>
+        <div id="chap4-steps" class="panel">
+          <ol style="margin-top:12px;color:#e9e9e9">
+            <li><strong>Observe</strong> — Leia Lm 4 e identifique imagens de perda.</li>
+            <li><strong>Interprete</strong> — Por que o autor liga fome e desonra ao juízo divino?</li>
+            <li><strong>Reflect</strong> — Onde em nossa comunidade vemos sinais similares?</li>
+            <li><strong>Aplicar</strong> — Faça um pequeno ato concreto (ex.: oferta para necessitados, pedido público de perdão).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON (dynamic) -->
+    <section class="card">
+      <h3 style="color:#ffd964">🔁 Comparação Dinâmica — Capítulo 4 vs 5</h3>
+      <div class="compare">
+        <div class="chip active" data-compare="all" onclick="setCompare('all', this)">Tudo</div>
+        <div class="chip" data-compare="focus" onclick="setCompare('focus', this)">Foco</div>
+        <div class="chip" data-compare="tone" onclick="setCompare('tone', this)">Tom</div>
+        <div class="chip" data-compare="pers" onclick="setCompare('pers', this)">Perspectiva</div>
+      </div>
+
+      <div id="cmp-all" style="margin-top:12px">
+        <div class="row">
+          <div class="col card">
+            <h4 style="color:#ffd964">Lamentações 4</h4>
+            <ul style="color:#e6e6e6;margin-top:8px">
+              <li>Foco: Destruição, imagens gráficas</li>
+              <li>Tone: Horror, lamento</li>
+              <li>Perspectiva: Observador / terceira pessoa</li>
+            </ul>
+          </div>
+          <div class="col card">
+            <h4 style="color:#ffd964">Lamentações 5</h4>
+            <ul style="color:#e6e6e6;margin-top:8px">
+              <li>Foco: Pedido de restauração</li>
+              <li>Tone: Súplica, esperança tênue</li>
+              <li>Perspectiva: Comunal / primeira pessoa</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div id="cmp-focus" style="display:none;margin-top:12px;color:#e6e6e6">Cap 4: Descrição da ruína. Cap 5: Clamor por intervenção divina.</div>
+      <div id="cmp-tone" style="display:none;margin-top:12px;color:#e6e6e6">Cap 4: Lamentação dramática. Cap 5: Tom mais oracional.</div>
+      <div id="cmp-pers" style="display:none;margin-top:12px;color:#e6e6e6">Cap 4: Observador/poeta. Cap 5: "Nós" falando com Deus.</div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="card" id="timeline">
+      <h3 style="color:#ffd964">🕰 Cronologia Interativa</h3>
+      <div class="timeline" style="margin-top:12px;position:relative">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item" onclick="toggleTimelineItem(this)">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="content">
+            <h4 style="color:#ffd964;margin-bottom:6px">722 a.C. — Queda do Reino do Norte (contexto ampliado)</h4>
+            <p style="color:#e6e6e6">Antecedente: o reino dividido estava em decadência — padrão repetido que leva ao colapso final.</p>
+            <p style="margin-top:8px;color:#dcdcdc;display:none">Expansão: O modelo de pacto/infidelidade se repete entre os reinos; analisar este padrão enriquece a leitura de Lamentações.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" onclick="toggleTimelineItem(this)">
+          <div class="dot"></div>
+          <div class="content">
+            <h4 style="color:#ffd964;margin-bottom:6px">597 a.C. — Primeiro exílio</h4>
+            <p style="color:#e6e6e6">Etapa: deportações parciais e pressões políticas; prelúdio da queda completa.</p>
+            <p style="margin-top:8px;color:#dcdcdc;display:none">Expansão: Alguns líderes e artesãos foram levados; isso altera a estrutura social e econômica.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" onclick="toggleTimelineItem(this)">
+          <div class="dot"></div>
+          <div class="content">
+            <h4 style="color:#ffd964;margin-bottom:6px">586 a.C. — Cerco final e destruição do Templo</h4>
+            <p style="color:#e6e6e6">Evento chave: ponto culminante do luto que Lamentações expressa.</p>
+            <p style="margin-top:8px;color:#dcdcdc;display:none">Expansão: O templo (centro do culto) é arrasado; centro religioso e político desmorona, gerando crise de identidade.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" onclick="toggleTimelineItem(this)">
+          <div class="dot"></div>
+          <div class="content">
+            <h4 style="color:#ffd964;margin-bottom:6px">Exílio Babilônico — Consequências</h4>
+            <p style="color:#e6e6e6">A comunidade replanta sua fé fora de casa; Lamentações serve como memorial e advertência.</p>
+            <p style="margin-top:8px;color:#dcdcdc;display:none">Expansão: Formação de literatura exílica que molda identidade futura.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="card" id="chap5" aria-labelledby="chap5-title">
+      <div class="chapter-header">
+        <div class="chap-num">5</div>
+        <div>
+          <h2 id="chap5-title" class="chapter-title">Lamentações 5 — Oração Comunitária e Pedido de Restauração</h2>
+          <p style="color:#d6d6d6;margin-top:6px">Um apelo coletivo: “Lembra-te, SENHOR, do que nos aconteceu” — mistura de confissão e súplica.</p>
+        </div>
+      </div>
+
+      <div class="verse">“Converte-nos a ti, SENHOR, e seremos convertidos; renova os nossos dias como dantes.” — Lm 5:21</div>
+
+      <div style="margin-top:16px" class="row">
+        <div class="col">
+          <div class="mini-grid">
+            <div class="mini">
+              <h4>📚 Estudo — Estrutura e Vocabulário</h4>
+              <p style="color:#e6e6e6">Lm 5 é uma oração com vocabulário de memória e súplica. A alternância entre lembrar e pedir é central.</p>
+              <button class="reveal-button" onclick="togglePanel('chap5-struct')">🔽 Ver estrutura</button>
+              <div id="chap5-struct" class="panel">
+                <p style="margin-top:8px;color:#ddd">O texto passa por listas de perdas: herança, filhos, festa, liberdade. Cada item compõe a imagem da desolação e serve como base para o pedido de intervenção divina.</p>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h4>✝ Teologia & Esperança</h4>
+              <p style="color:#e6e6e6">Apesar do lamento, o capítulo termina reconhecendo a soberania de Deus e pedindo conversão coletiva.</p>
+              <button class="reveal-button" onclick="togglePanel('chap5-theo')">🔽 Explorar teologia</button>
+              <div id="chap5-theo" class="panel">
+                <p style="margin-top:8px;color:#ddd">A oração reconhece culpa, mas também clama por misericórdia: combinação típica de práticas penitenciais da época.</p>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h4>🌍 Aplicação Comunitária</h4>
+              <p style="color:#e6e6e6">Restauração não é individual apenas — envolve retorno ao modo de vida que promove justiça e compaixão.</p>
+              <button class="reveal-button" onclick="togglePanel('chap5-app')">🔽 Ações práticas</button>
+              <div id="chap5-app" class="panel">
+                <p style="margin-top:8px;color:#ddd">Sugestões: programas de apoio aos marginalizados, confissão pública, reformas institucionais na igreja/comunidade.</p>
+              </div>
+            </div>
+
+            <div class="mini">
+              <h4>🔍 Reflexão guiada</h4>
+              <p style="color:#e6e6e6">Questões para grupo de estudo ou devocional.</p>
+              <button class="reveal-button" onclick="togglePanel('chap5-ref')">🔽 Ver perguntas</button>
+              <div id="chap5-ref" class="panel">
+                <ol style="margin-top:8px;color:#e9e9e9">
+                  <li>O que nosso “esquecer de Deus” pode parecer hoje?</li>
+                  <li>Como a confissão coletiva pode transformar práticas comunitárias?</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Devotional column -->
+        <div class="col">
+          <h4 style="color:#ffd964">🙏 Devocional — Oração e Esperança</h4>
+          <p style="color:#e6e6e6">Use esse espaço para orações guiadas e ações práticas.</p>
+          <button class="reveal-button" onclick="togglePanel('chap5-pray')">🔽 Oração guiada + exercício</button>
+          <div id="chap5-pray" class="panel">
+            <p style="margin-top:8px;color:#ddd">Exercício: durante 5 dias, cada manhã receba a leitura Lm 5:1-22, anote uma perda pessoal/comunitária e uma ação concreta para promover restauração.</p>
+            <p style="margin-top:8px;color:#e9e9e9"><strong>Oração curta:</strong> "Senhor, lembra-Te de nós; converte-nos para que possamos ser restaurados e abençoar outros."</p>
+
+            <!-- micro-quiz do capítulo 5 -->
+            <div class="quiz-area" style="margin-top:12px">
+              <div class="q">Micro-Quiz: Lm 5 — Qual é o pedido final?</div>
+              <button class="opt" onclick="alert('Certo! O pedido final é conversão e renovação dos dias.')">A) Vingança</button>
+              <button class="opt" onclick="alert('Certo! O pedido final é conversão e renovação dos dias.')">B) Conversão e renovação</button>
+              <button class="opt" onclick="alert('Certo! O pedido final é conversão e renovação dos dias.')">C) Riqueza</button>
+              <div class="quiz-footer">Dica: leia os últimos versículos com atenção.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reading plan / Steps -->
+      <div style="margin-top:16px">
+        <button class="reveal-button" onclick="togglePanel('chap5-steps')">▶ Plano de estudo: 5 dias</button>
+        <div id="chap5-steps" class="panel">
+          <ol style="margin-top:12px;color:#e9e9e9">
+            <li>Dia 1 — Ler Lm 4 inteiro: anotar imagens que mais impressionam.</li>
+            <li>Dia 2 — Ler Lm 5: meditar nas perdas listadas.</li>
+            <li>Dia 3 — Grupo: discutir aplicação comunitária.</li>
+            <li>Dia 4 — Ação prática: um ato de justiça/compaixão.</li>
+            <li>Dia 5 — Tempo de confissão e compromisso.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- VERSÍCULO SURPRESA -->
+    <section class="card" style="text-align:center">
+      <h3 style="color:#ffd964">📜 Versículo Surpresa</h3>
+      <p style="color:#e6e6e6">Clique para receber um versículo aleatório de Lamentações — ótimo para meditação curta.</p>
+      <button class="btn" onclick="showRandomVerse()">Mostrar Versículo</button>
+      <div id="randomVerseBox" class="verse" style="display:none;margin-top:12px"></div>
+    </section>
+
+    <!-- GLOBAL QUIZ (MAIS COMPLETO) -->
+    <section class="card">
+      <h3 style="color:#ffd964">❓ Quiz Completo — Teste seus conhecimentos</h3>
+      <p style="color:#e6e6e6;margin-top:6px">Perguntas sobre contexto, conteúdo e aplicação. Ao final você verá sua pontuação e sugestões de estudo para aprofundar.</p>
+
+      <div id="global-quiz" style="margin-top:12px">
+        <div id="gq-area"></div>
+        <div id="gq-footer" style="margin-top:12px;color:#ffd964;font-weight:700"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <small>Feito com ♥ — Estudo interativo de Lamentações 4 e 5 · Copie e personalize como quiser.</small>
+    </footer>
+  </div>
+
+<script>
+/* ---------- Global UI helpers ---------- */
+let globalMode = 'both'; // 'both' | 'study' | 'devotional'
+function setGlobalMode(mode){
+  globalMode = mode;
+  // update toggle visuals
+  document.querySelectorAll('.mode-toggle .m-btn').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('data-mode')===mode);
+  });
+  // (For now) the panels are both visible; future: hide mode-specific content if required.
+}
+
+/* ---------- Generic panel toggle (accordion-like) ---------- */
+function togglePanel(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('open');
+}
+
+/* ---------- Timeline item expand ---------- */
+function toggleTimelineItem(item){
+  item.classList.toggle('expanded');
+  // Manage inner extra paragraph visibility if present
+  const extras = item.querySelectorAll('p');
+  if(item.classList.contains('expanded')){
+    extras.forEach(p => { if(p !== extras[0]) p.style.display = 'block'; });
+  } else {
+    extras.forEach((p,i)=>{ if(i>0) p.style.display = 'none'; });
+  }
+}
+
+/* ---------- Comparison chips ---------- */
+function setCompare(mode, el){
+  document.querySelectorAll('.compare .chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  // toggle sections
+  document.getElementById('cmp-all').style.display = mode==='all' ? 'block' : 'none';
+  document.getElementById('cmp-focus').style.display = mode==='focus' ? 'block' : 'none';
+  document.getElementById('cmp-tone').style.display = mode==='tone' ? 'block' : 'none';
+  document.getElementById('cmp-pers').style.display = mode==='pers' ? 'block' : 'none';
+}
+
+/* ---------- Versículo surpresa ---------- */
+const verses = [
+  "Lamentações 4:1 — 'Como se escureceu o ouro! Como se mudou o ouro fino!'",
+  "Lamentações 4:11 — 'Cumpriu o SENHOR a sua indignação...'",
+  "Lamentações 5:19 — 'Tu, porém, ó SENHOR, permaneces para sempre.'",
+  "Lamentações 5:21 — 'Converte-nos a ti, SENHOR, e seremos convertidos; renova os nossos dias como dantes.'",
+  "Lamentações 3:22-23 — 'As misericórdias do Senhor não são consumidas, pois as suas misericórdias não têm fim; novas são cada manhã.'"
+];
+function showRandomVerse(){
+  const box = document.getElementById('randomVerseBox');
+  box.textContent = verses[Math.floor(Math.random()*verses.length)];
+  box.style.display = 'block';
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+/* ---------- Small UX: auto-hide micro extra paragraphs in timeline on load ---------- */
+document.querySelectorAll('.timeline-item').forEach(item=>{
+  const ps = item.querySelectorAll('p');
+  ps.forEach((p,i)=>{ if(i>0) p.style.display='none'; });
+});
+
+/* ---------- Global quiz implementation (multi-question with progress & result) ---------- */
+const globalQuestions = [
+  {q:"Quem liderou a conquista que destruiu Jerusalém em 586 a.C.?", opts:["Fenícios","Babilônios (Nabucodonosor)","Egípcios"], a:1, exp:"Nabucodonosor II, rei da Babilônia."},
+  {q:"Qual imagem Lm 4 usa para indicar perda de valor?", opts:["Prata brilhante","Ouro escurecido","Água clara"], a:1, exp:"'Ouro escurecido' simboliza decadência moral e material."},
+  {q:"Lm 5 termina com um pedido principal. Qual?", opts:["Conversão e renovação","Destruição total","Isolamento"], a:0, exp:"O pedido final é conversão e renovação dos dias."},
+  {q:"Qual o tom predominante de Lamentações 4?", opts:["Humor","Horror e lamento","Esperança triunfante"], a:1, exp:"Tom de horror e lamento."},
+  {q:"Como Lamentações contribui para a comunidade exilada?", opts:["Serve como memorial e advertência","É um manual de guerra","Nada relevante"], a:0, exp:"Funciona como memorial e alerta para renovação."}
+];
+let gqIndex = 0, gqScore = 0;
+function renderGlobalQuestion(){
+  const area = document.getElementById('gq-area');
+  if(gqIndex >= globalQuestions.length){
+    area.innerHTML = `<div style="text-align:center;color:#ffd964;font-weight:800">Você acertou ${gqScore} de ${globalQuestions.length}!</div>
+    <div style="margin-top:12px;color:#e6e6e6">Sugestão de estudo: reveja os painéis 'Contexto Histórico' e 'Temas Teológicos' para reforçar a compreensão.</div>
+    <div style="margin-top:12px"><button class="btn" onclick="restartGlobalQuiz()">Refazer Quiz</button></div>`;
+    document.getElementById('gq-footer').innerText = '';
+    return;
+  }
+  const Q = globalQuestions[gqIndex];
+  let html = <div style="font-weight:800;color:#ffd964">${gqIndex+1}/${globalQuestions.length}</div>;
+  html += <div style="margin-top:8px;font-size:1.05rem;font-weight:700;color:#fff">${Q.q}</div>;
+  Q.opts.forEach((opt,i)=>{
+    html += <button class="opt" onclick="answerGQ(${i})">${String.fromCharCode(65+i)}. ${opt}</button>;
+  });
+  area.innerHTML = <div class="quiz-area">${html}</div>;
+  document.getElementById('gq-footer').innerText = Progresso: ${gqIndex}/${globalQuestions.length};
+}
+function answerGQ(choice){
+  const Q = globalQuestions[gqIndex];
+  const feedback = (choice===Q.a) ? "Correto! " : "Incorreto. ";
+  if(choice===Q.a) gqScore++;
+  // show short explanation then next
+  const area = document.getElementById('gq-area');
+  area.innerHTML = `<div style="padding:14px;border-radius:10px;background:rgba(0,0,0,0.25);color:#fff">
+    <div style="font-weight:800">${feedback}</div>
+    <div style="margin-top:8px;color:#e6e6e6">${Q.exp}</div>
+    <div style="margin-top:12px"><button class="reveal-button" onclick="nextGQ()">Próxima</button></div>
+  </div>`;
+  document.getElementById('gq-footer').innerText = Pontuação: ${gqScore};
+}
+function nextGQ(){ gqIndex++; renderGlobalQuestion(); }
+function restartGlobalQuiz(){ gqIndex=0; gqScore=0; renderGlobalQuestion(); }
+renderGlobalQuestion();
+
+/* ---------- Small accessibility: keyboard support for reveal buttons ---------- */
+document.addEventListener('keydown', (e)=>{
+  if(e.key==='Escape'){ // close all open panels
+    document.querySelectorAll('.panel.open').forEach(p=>p.classList.remove('open'));
+  }
+});
+
+/* ---------- Small page intro animations (add visible class) ---------- */
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.card').forEach((c,i)=>{ setTimeout(()=>c.style.transform='translateY(0)', i*40); });
+  // ensure mode toggle reflects selection
+  setGlobalMode(globalMode);
+});
+</script>
+</body>
+</html>
